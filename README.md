@@ -8,7 +8,7 @@ Anaemia is a condition in which the blood lacks enough healthy red blood cells o
 
 ## Dataset
 
-`anemia.csv` contains 1,421 records (Anaemia dataset from Kaggle) with these columns:
+`anaemia.csv` contains 1,421 records (Anaemia dataset from Kaggle) with these columns:
 
 | Feature | Description |
 |---|---|
@@ -56,8 +56,8 @@ Double-click `start.bat`. It installs the required packages and launches the app
 ### Option 2: Manual
 
 ```bash
-git clone https://github.com/angel-devz/anemia-classification.git
-cd anemia-classification
+git clone https://github.com/angel-devz/anaemia-classification.git
+cd anaemia-classification
 pip install -r requirements.txt
 
 # (optional) retrain the models
@@ -72,8 +72,8 @@ Then open the local URL shown in the terminal, enter the CBC values, and get the
 ## Project Structure
 
 ```
-anemia-classification/
-├── anemia.csv            # Dataset
+anaemia-classification/
+├── anaemia.csv            # Dataset
 ├── anaemiaclfn.ipynb     # Jupyter notebook (EDA + training)
 ├── train.py              # Training script: EDA, model comparison, saves best model
 ├── anaemia_model.pkl     # Saved best model
