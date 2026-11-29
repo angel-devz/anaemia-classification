@@ -20,7 +20,7 @@ import numpy as np
 path = kagglehub.dataset_download("biswaranjanrao/anemia-dataset")
 csv_file = glob.glob(os.path.join(path, "**", "*.csv"), recursive=True)[0]
 df = pd.read_csv(csv_file)
-df.to_csv("anemia.csv", index=False)   # local copy
+df.to_csv("anaemia.csv", index=False)   # local copy
 print("Dataset:", csv_file, "| shape:", df.shape)
 df.head()
 
