@@ -1,14 +1,14 @@
-# Anemia Classification
+# Anaemia Classification
 
-A machine learning project that classifies whether a person is anemic based on blood test parameters.
+A machine learning project that predicts whether a person is anaemic from Complete Blood Count (CBC) test values, with a Streamlit web app for instant predictions.
 
 ## Overview
 
-Anemia is a condition in which the blood lacks enough healthy red blood cells or hemoglobin. This project uses supervised machine learning to predict anemia from routine blood test values, helping show how ML can support early screening.
+Anaemia is a condition in which the blood lacks enough healthy red blood cells or hemoglobin. This project trains and compares several supervised ML models on blood test data, saves the best one, and serves it through a simple web interface.
 
 ## Dataset
 
-The model uses blood test features such as:
+`anemia.csv` contains 1,421 records (Anaemia dataset from Kaggle) with these columns:
 
 | Feature | Description |
 |---|---|
@@ -17,23 +17,26 @@ The model uses blood test features such as:
 | MCH | Mean Corpuscular Hemoglobin (pg) |
 | MCHC | Mean Corpuscular Hemoglobin Concentration (g/dL) |
 | MCV | Mean Corpuscular Volume (fL) |
-| Result | Target: 0 = Not Anemic, 1 = Anemic |
+| Result | Target: 0 = Not Anaemic, 1 = Anaemic |
 
 ## Workflow
 
-1. Data loading and cleaning
-2. Exploratory data analysis (EDA) and visualization
-3. Feature scaling and train/test split
-4. Model training and comparison
-5. Evaluation with accuracy, precision, recall, F1-score and confusion matrix
+1. Setup: install libraries and download the dataset
+2. Exploratory data analysis (plots saved as `plot_1.png` to `plot_4.png`)
+3. Train and compare multiple ML models
+4. Evaluate the best model and save it to `anaemia_model.pkl`
+5. Serve predictions with a Streamlit app
 
-## Models
+## Models Compared
 
-- Logistic Regression
-- K-Nearest Neighbors
-- Decision Tree
 - Random Forest
-- Support Vector Machine
+- Gradient Boosting
+- Logistic Regression
+- Decision Tree
+- Support Vector Machine (SVM)
+- K-Nearest Neighbors (KNN)
+
+The best-performing model and its test accuracy are shown at the top of the web app.
 
 ## Tech Stack
 
@@ -41,24 +44,42 @@ The model uses blood test features such as:
 - pandas, NumPy
 - scikit-learn
 - Matplotlib, Seaborn
-- Jupyter Notebook
+- joblib
+- Streamlit
 
 ## Getting Started
+
+### Option 1: Windows (one click)
+
+Double-click `start.bat`. It installs the required packages and launches the app.
+
+### Option 2: Manual
 
 ```bash
 git clone https://github.com/angel-devz/anemia-classification.git
 cd anemia-classification
 pip install -r requirements.txt
-jupyter notebook
+
+# (optional) retrain the models
+python train.py
+
+# run the web app
+streamlit run app.py
 ```
+
+Then open the local URL shown in the terminal, enter the CBC values, and get the prediction.
 
 ## Project Structure
 
 ```
 anemia-classification/
-├── data/              # Dataset
-├── notebooks/         # Jupyter notebooks (EDA, training)
-├── models/            # Saved models
+├── anemia.csv            # Dataset
+├── anaemiaclfn.ipynb     # Jupyter notebook (EDA + training)
+├── train.py              # Training script: EDA, model comparison, saves best model
+├── anaemia_model.pkl     # Saved best model
+├── app.py                # Streamlit web app
+├── start.bat             # One-click setup and launch (Windows)
+├── plot_1.png ... plot_4.png  # EDA plots
 ├── requirements.txt
 └── README.md
 ```
@@ -69,6 +90,6 @@ This project is for educational purposes only and is not a substitute for profes
 
 ## Author
 
-**Angel Lakra**
-B.Tech CSE (AI & ML), Galgotias University
+**Angel Lakra**  
+B.Tech CSE (AI & ML), Galgotias University  
 GitHub: [@angel-devz](https://github.com/angel-devz)
